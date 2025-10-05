@@ -1,4 +1,5 @@
 from miscellaneous import encontrar_indices
+import ordenamiento as ord
 
 # [1] Crear la matriz
 
@@ -41,7 +42,7 @@ def agregar_personaje (matriz: list[list]) -> list[list]:
         Devuelve una matriz actualizada con el personaje agregado.
     """
     matriz_actualizada = matriz
-    nombre = input("Ingresá el nombe: ")
+    nombre = input("Ingresá el nombre: ")
     alias = input("Ingresá el alias: ")
     raza = input("Ingresá la raza: ")
     genero = input("Ingresá el genero: ")
@@ -229,6 +230,8 @@ def promedio (matriz: list[list], indice = 5) -> float:
     
     return promedio
 
+
+
 def mostrar_con_parametros (matriz: list[list], parametro = "Poder") -> str:
     """ 
     Itera sobre los datos de una matriz (Poder o inteligencia), y según sean 
@@ -273,6 +276,48 @@ def mostrar_con_parametros (matriz: list[list], parametro = "Poder") -> str:
     print(datos)
 
 
+def mostrar_detalle_traspuesta(matriz: list[list]) -> str:
+    """ 
+    Esta funcion devuelve un str que muestra una matriz traspuesta. Va iterando
+    por las filas y concatena cada dato en la variable datos.
+    Luego de terminar la fila, vuelve a la siguiente
+
+    Args: 
+        matriz original, se la traspondrá en la función.
+    
+    Return:
+        Los datos en formato string con truncamiento estético.
+    """
+    mensaje = f"""
+            Trasponiendo matriz...🔀
+
+            Espera, hay que ordenarla..
+
+            Listo! Acá tenér la matriz traspuesta 😈
+                        La evil matriz:
+                """
+    
+    print(mensaje)
+
+    matriz = ord.ordenar_por_raza(matriz)
+    matriz = ord.trasponer_matriz (matriz)
+    
+    cant_filas = len(matriz)
+    cant_columnas = len(matriz[0])
+    datos = ""
+
+    for indice_fila in range(cant_filas):  
+        for indice_columna in range(cant_columnas):  
+            datos_str = str(matriz[indice_fila][indice_columna])
+            
+            datos = f"{datos}{datos_str}"
+
+            if indice_columna < cant_columnas - 1:
+                datos = f"{datos}, "
+        
+        datos += "\n"
+
+    print(datos)
 
 
 

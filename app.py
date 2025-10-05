@@ -1,5 +1,6 @@
 import mostrar_info as minf
 import filtrar as fil
+import ordenamiento as orde
 import os
 
 def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
@@ -17,6 +18,8 @@ def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
     matriz = []
 
     mensaje = f"""
+            Bienvenido👾!
+
             [1] Crear una matriz
             [2] Agregar personaje
             [3] Existencias
@@ -28,15 +31,24 @@ def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
             [9] Mostrar más inteligentes
            [10] Filtrar menor velocidad
            [11] Filtrar menor poder a Saiyan
+           [12] Filtrar No-Binarios más rápidos
+           [13] Mostrar promedios de Androids
+           [14] Filtrar Kryptonians
+           [15] Filtrar Saiyan Power
+           [16] Ordenar más inteligente -> menos inteligente
+           [17] Ordenar No humanos menos inteligente -> más inteligente
+           [18] Ordenar No humanos más poder -> menos poder
+           [19] Ordenar menos velocidad -> más velocidad
 
-
-            [22] Salir
+           [21] Trasponer, ordenar y mostrar matriz
+           [22] Salir
                 """
 
     mensaje_error = "Error! Inicializá primero la matriz 🚫🚫"
 
     while encendido:
-        opcion = int(input("\n           Bienvenido👾! \n           Seleccioná una opcion: "))
+        print(mensaje)
+        opcion = int(input("\n           Seleccioná una opcion: "))
         print(mensaje)
         matriz_filtrada = matriz #Matriz que cambia, mientras que "matriz" siempre vale lo mismo
 
@@ -111,6 +123,49 @@ def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
                     fil.devolver_promedios(matriz)
                 else:
                     print(mensaje_error)
+            case 14:
+                if len(matriz) != 0:
+                    fil.filtrar_kryptonian(matriz)
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+            case 15:
+                if len(matriz) != 0:
+                    fil.filtrar_ataque(matriz)
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+            case 16:
+                if len(matriz) != 0:
+                    matriz_filtrada = orde.ordenar_matriz(matriz)
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+            case 17:
+                if len(matriz) != 0:
+                    matriz_filtrada = orde.ordenar_no_humanos(matriz, tipo = "ASC")
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+            case 18:
+                if len(matriz) != 0:
+                    matriz_filtrada = orde.ordenar_no_humanos(matriz, tipo = "DES", parametro = "Poder")
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+            case 19:
+                if len(matriz) != 0:
+                    matriz_filtrada = orde.ordenar_matriz(matriz, tipo = "ASC", parametro = "Velocidad")
+                    minf.mostrar_detalle(matriz_filtrada)
+                else:
+                    print(mensaje_error)
+
+
+            case 21:
+                if len(matriz) != 0:
+                    minf.mostrar_detalle_traspuesta(matriz)
+                else:
+                    print(mensaje_error)  
             case 22:
                 print("Nos vemos!👋")
                 encendido = False

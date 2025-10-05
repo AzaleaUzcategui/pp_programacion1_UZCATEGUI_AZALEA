@@ -1,5 +1,30 @@
-from mostrar_info import promedio 
 from miscellaneous import encontrar_indices
+
+
+def promedio (matriz: list[list], indice = 5) -> float:
+    """
+    Suma todos los valores (int) de una lista predeterminada y calcula
+    el promedio. Utilizaré esta funcion para el promedio de dos puntos.
+
+    Args:
+        La matriz con los datos
+        Un indice seteado a 5 por default.
+
+    return:
+        El promedio.
+    """
+    elementos = len(matriz[0])
+    numero = 0
+
+    for poder in (range(elementos)):
+        numero += matriz[indice][poder]
+    
+    promedio = numero / elementos
+    
+    return promedio
+
+
+
 
 # [10] Filtrar Menor velocidad:
 
@@ -40,7 +65,7 @@ def filtrar_velocidad(matriz):
 
     indice = encontrar_indices("Velocidad")
     promedio_velocidad = promedio(matriz, indice = 6)
-    print(f"El promedio de velodad es: {promedio_velocidad}") #Promedio toma poder as default
+    print(f"            El promedio de velocidad es: {promedio_velocidad}") #Promedio toma poder as default
     print("\n")
 
     for indice_columna in range(len(matriz[0])):
@@ -174,7 +199,7 @@ def filtrar_nobinario_veloces (matriz):
 
 # [13] Promedios Inteligencia:
 
-def filtrar_android(matriz):
+def filtrar_android(matriz: list[list]) -> list[list]:
     """
     Esta función simplemente filtra si los personajes son androids.
 
@@ -248,17 +273,33 @@ def filtrar_mayor_igual(matriz, promedio):
 
 def filtrar_kryptonian(matriz: list[list]) -> list[list]:
     """
-    Esta funcion solo creará un a nueva matriz solo de kryptionianos.
+    Esta funcion solo creará un a nueva matriz solo de kryptonianos.
 
     Args:
         La matriz original
 
     Return:
-        La matriz filtrada -> solo los kryptionian.
+        La matriz filtrada -> solo los kryptonian.
     """
 
+    matriz_kryp = [[],[],[],[],[],[],[]]
+    matriz_non_kryp = [[],[],[],[],[],[],[]]
+
+    indice = encontrar_indices("Raza")
+
+    for indice_columna in range(len(matriz[0])):
+
+        if "Kryptonian" in matriz[indice][indice_columna]:
+            obtener_dator_filtrados(matriz, matriz_kryp, indice_columna)
+        else:
+            obtener_dator_filtrados(matriz,matriz_non_kryp, indice_columna)
+    
+    
+    promedio_kryp = promedio(matriz_kryp)
+    matriz_non_kryp = filtrar_mayor_igual(matriz_non_kryp, promedio_kryp)
+
     mensaje = f"""
-            Buscando Kryptionians... 🤔
+            Buscando Kryptonians... 🤔
 
             Promedio de poder de los kryptonians = {promedio_kryp}
 
@@ -267,21 +308,122 @@ def filtrar_kryptonian(matriz: list[list]) -> list[list]:
                 """
 
     print(mensaje)
-    
-    matriz_kryp = [[],[],[],[],[],[],[]]
-    matriz_non_kryp = [[],[],[],[],[],[],[]]
-
-    indice = encontrar_indices("Raza")
-
-    for indice_columna in range(len(matriz[0])):
-
-        if "Kryptionian" in matriz[indice][indice_columna]:
-            obtener_dator_filtrados(matriz, matriz_kryp, indice_columna)
-        else:
-            obtener_dator_filtrados(matriz,matriz_non_kryp, indice_columna)
-    
-    promedio_kryp = promedio(matriz_kryp)
-    matriz_non_kryp = filtrar_mayor_igual(matriz_non_kryp, promedio_kryp)
 
     return matriz_non_kryp
+
+
+# [15] Filtrar Saiyan Power
+
+def ecuacion_ataque(matriz: list[list]) -> float:
+    """
+    Hace la ecuacion: (promedio poder + promedio inteligencia + promedio velocidad) / 3
+    para poder usar.
+
+    Args:
+        La matriz a sacar cuentita.
+    
+    Return:
+        el ataque con la ecuacion.
+    """
+
+    poder = encontrar_indices("Poder")
+    inteligencia = encontrar_indices("Inteligencia")
+    velocidad = encontrar_indices("Velocidad")
+
+    ataque = (promedio(matriz, poder) + promedio (matriz, inteligencia) + promedio(matriz, velocidad)) /3
+
+    return ataque
+
+def filtrar_saiyan(matriz: list[list]) -> list[list]:
+    """
+    Funcion que filtra solo los saiyan.
+
+    Args:
+        La matriz original.
+    
+    Return:
+        La matriz solo con los Saiyan
+    """
+    matriz_saiyan = [[],[],[],[],[],[],[]]
+    
+    indice = encontrar_indices("Raza")
+    
+    for indice_columna in range(len(matriz[0])):
+
+        if "Saiyan" in matriz[indice][indice_columna]:
+            obtener_dator_filtrados(matriz, matriz_saiyan, indice_columna)
+        
+    return matriz_saiyan
+
+
+
+
+def filtrar_ataque(matriz: list[list]) -> list[list]:
+    """
+    Esta funcion itera por las columnas de la matriz, por cada una, compara el
+    promedio de ataque de los saiyan con el promdio individual de cada personaje,
+    muestra los que están por debajo
+
+    Args:
+        La matriz original
+
+    Return:
+        Matriz filtrada con los personajes con menor ataque al promedio de ataque
+        de los saiyan
+    """
+
+    matriz_Saiyan = filtrar_saiyan(matriz)
+    ataque_saiyan = ecuacion_ataque(matriz_Saiyan)
+
+    matriz_filtrada = [[],[],[],[],[],[],[]]
+    indice = encontrar_indices("Raza")
+    poder = encontrar_indices("Poder")
+    inteligencia = encontrar_indices("Inteligencia")
+    velocidad = encontrar_indices("Velocidad")
+    
+    for indice_columna in range(len(matriz[0])):
+        
+        cuenta = (matriz[poder][indice_columna] + matriz[inteligencia][indice_columna]
+                  + matriz[velocidad][indice_columna]) /3
+        
+        if cuenta < ataque_saiyan or not("Saiyan" in matriz[indice][indice_columna]):
+            obtener_dator_filtrados(matriz, matriz_filtrada, indice_columna)
+
+    mensaje = f"""
+            Calculando...🧮🧮
+
+            El ataque en promedio de los Saiyan es: {ataque_saiyan} 💪
+                """
+    print(mensaje)
+
+    return matriz_filtrada
+
+
+
+
+# AUX
+def filtrar_not_human(matriz):
+    """
+    Esta función simplemente filtra si los personajes no son humanos
+
+    Args:
+        La matriz original
+
+    Return:
+        La matriz filtrada -> solo los personajes que no son humanos
+    """
+    matriz_filtrada = [[],[],[],[],[],[],[]]
+    
+    indice_raza = encontrar_indices("Raza")
+    
+    for indice_columna in range(len(matriz[0])):
+
+        if not ("Human" in matriz[indice_raza][indice_columna]):
+            obtener_dator_filtrados(matriz, matriz_filtrada, indice_columna)
+
+    return matriz_filtrada
+
+
+
+
 
