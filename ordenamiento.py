@@ -46,13 +46,6 @@ def ordenar_matriz(matriz: list[list], tipo: str = "DES", parametro : str = "Int
     Return:
         la matriz ordenada.
     """
-    mensaje = f"""
-            Ordenando matriz...💭💭
-
-            
-                """
-
-    print(mensaje)
 
     indice_columna = encontrar_indices(parametro)
     cantidad = len(matriz[indice_columna])
@@ -68,7 +61,6 @@ def ordenar_matriz(matriz: list[list], tipo: str = "DES", parametro : str = "Int
                 matriz[col][indice_mejor] = auxiliar
 
     return matriz
-
 
 
 
@@ -95,6 +87,70 @@ def ordenar_no_humanos (matriz: list[list],
 
 # [20] ORdenamiento personalizado. 
 # Separo razas y ordeno.
+
+def ordenar_personalizado (matriz:list[list])-> list[list]:
+    """
+    Esta funcion toma una la matriz original; primero la ordena por raza y luego empieza
+    a iterar sobre esas mismas razas. Siempre que detecte la misma raza, las agrega a una
+    matriz auxiliar y cuando cambie la raza, ordenará de forma DES por poder la matriz auxiliar,
+    la suma a la matriz que devolverá luego la función y resetea la auxiliar, para empezar
+    con una nueva raza.
+
+    Args:
+        La matriz original.
+
+    Return:
+        La matriz ordenada por razas (alfabéticamente) y según raza, ordenada de forma
+        Des por poder.
+
+    """
+
+    matriz = ordenar_por_raza(matriz)
+    indice_raza = encontrar_indices("Raza")
+
+    cantidad_columnas = len(matriz[0])  
+    raza_actual = matriz[indice_raza][0]
+
+    
+    grupo_actual = [[],[],[],[],[],[],[]]
+    matriz_ordenada = [[],[],[],[],[],[],[]]  
+
+    
+    for indice_columna in range(cantidad_columnas):
+        raza_personaje = matriz[indice_raza][indice_columna]
+
+        if raza_personaje == raza_actual:
+            
+            for indice_fila in range(len(matriz)):
+                grupo_actual[indice_fila].append(matriz[indice_fila][indice_columna])
+        else:
+            grupo_actual = ordenar_matriz(grupo_actual, tipo = "DES", parametro = "Poder") #Raza distinta, ordeno aux
+
+            
+            for indice_fila in range(len(matriz)):
+                matriz_ordenada[indice_fila].extend(grupo_actual[indice_fila]) #Sumo a la matriz que returneo
+            
+            grupo_actual = [[],[],[],[],[],[],[]] #empieza de welta
+            for indice_fila in range(len(matriz)):
+                grupo_actual[indice_fila].append(matriz[indice_fila][indice_columna])
+
+            raza_actual = raza_personaje #cambio la raza
+
+    
+    grupo_actual = ordenar_matriz(grupo_actual, tipo = "DES", parametro = "Poder")
+    for indice_fila in range(len(matriz)):
+        matriz_ordenada[indice_fila].extend(grupo_actual[indice_fila])
+
+
+    mensaje = f"""
+            Espera un momento, estoy ordenando las razas...🙇‍♂️
+
+            Ordenando cada raza por poder... 💪🤔
+
+                """
+    print(mensaje)
+
+    return matriz_ordenada
 
 
 
@@ -164,7 +220,8 @@ matriz = [
 
 def trasponer_matriz(matriz: list[list]) -> list[list]:
     """
-    Transpone la matriz para que cada fila sea un personaje. Organiza cada valor de fila en forma de columna, de forma
+    Transpone la matriz para que cada fila sea un personaje. 
+    Organiza cada valor de fila en forma de columna, de forma
     que todos los nombres, por ejemplo, quedan en la misma columna.
 
     Args:

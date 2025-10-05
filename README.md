@@ -42,7 +42,8 @@ Primer parcial de programación 1 -- UTN.
 
 20) Ordenar personalizado: Ordenar la matriz según lo siguiente:
 Todos los personajes deben estar agrupados por Raza
-Cada personaje de cada raza, debe estar ordenado según poder DES en su raza.
+Cada personaje de cada raza, 
+debe estar ordenado según poder DES en su raza.
 
 21) Las Razas en la matriz deben aparecer de forma Alfabética
 Trasponer Datos: Trasponer la matriz y mostrar su información prolija con una función que acepte ese tipo de matriz, además debe estar ordenada por Raza ASC.
