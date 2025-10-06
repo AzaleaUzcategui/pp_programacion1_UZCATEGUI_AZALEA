@@ -1,5 +1,6 @@
 from miscellaneous import encontrar_indices
 import ordenamiento as ord
+import validaciones as val
 
 # [1] Crear la matriz
 
@@ -46,9 +47,9 @@ def agregar_personaje (matriz: list[list]) -> list[list]:
     alias = input("Ingresá el alias: ")
     raza = input("Ingresá la raza: ")
     genero = input("Ingresá el genero: ")
-    poder = int(input("Ingresá el poder: "))
-    inteligencia = int(input("Ingresá la inteligencia: "))
-    velocidad = int(input("Ingresá la velocidad: "))
+    poder = val.validar_entero(input_usuario = None, parametro = "Poder")
+    inteligencia = val.validar_entero()
+    velocidad = val.validar_entero(input_usuario = None, parametro = "Velocidad")
 
 
 

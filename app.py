@@ -2,6 +2,7 @@ import mostrar_info as minf
 import filtrar as fil
 import ordenamiento as orde
 import os
+import validaciones as val
 
 def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
     """
@@ -53,8 +54,8 @@ def aplicacion(lista_1, lista_2, lista_3, lista_4, lista_5, lista_6, lista_7):
 
     while encendido:
         print(mensaje)
-        opcion = int(input("\n           Seleccioná una opcion: "))
-        print(mensaje)
+        opcion = val.validar_menu
+
         matriz_filtrada = matriz #Matriz que cambia, mientras que "matriz" siempre vale lo mismo
 
         match opcion:
